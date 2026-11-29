@@ -35,12 +35,14 @@ const rows = K.PROVS.map((p) => {
 });
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={sources}>
-  <header class="mb-4">
-    <h1 class="text-[1.7rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
-    <p class="mt-2 text-base text-navy-700 sm:text-lg">{x.intro}</p>
-    <p class="mt-1 text-sm text-navy-600"><a href={route('method', lang)} class="underline">{fr ? 'Méthode de calcul' : 'How we calculate'}</a> · <a href={route('about', lang)} class="underline">{fr ? 'Qui publie ce site' : 'Who publishes this site'}</a></p>
-  </header>
-  <div data-outil data-chrome><Tool kind="bilan" lang={lang} idPrefix="home" /></div>
+  <Fragment slot="bandeau">
+    <header>
+      <h1 class="text-[1.7rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
+      <p class="mt-2 text-base text-navy-700 sm:text-lg">{x.intro}</p>
+      <p class="mt-1 text-sm text-navy-600"><a href={route('method', lang)} class="underline">{fr ? 'Méthode de calcul' : 'How we calculate'}</a> · <a href={route('about', lang)} class="underline">{fr ? 'Qui publie ce site' : 'Who publishes this site'}</a></p>
+    </header>
+    <div data-outil data-chrome><Tool kind="bilan" lang={lang} idPrefix="home" /></div>
+  </Fragment>
   <dl data-chrome class="limits my-6 text-sm">
     {x.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
   </dl>

@@ -16,8 +16,8 @@ const ex = K.tfsaRoom({ birthYear: 1998, arrival: 2019, contribBefore: 20000, wi
 const t = (hd: string[], r: Array<Array<string | number>>, c: string, a: Array<'l' | 'r'>) => table(hd, r, c, a, lang);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'How we calculate', description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'How we calculate', path }])]} breadcrumbs={[{ label: 'How we calculate' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">How we calculate</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>How we calculate</h1>
     <p>Every calculator on the site runs in your browser on one engine and one parameter file. Each rule and amount in it carries the link to the official text it comes from and the date it was read ({E.day(P.retrieved_at)} for this edition). Nothing you type leaves your browser. This page sets out the data, the formulas, the checks and what is deliberately left out.</p>
     <h2>TFSA room</h2>
     <p>Your first year of room is the latest of three: 2009, the year you turned 18, the year you became a resident of Canada. For each year from then to {Y}, the calculator adds the limit published in the <Fragment set:html={s('cra_limits', 'table of limits on canada.ca')} />, with no proration, then removes the limits of any full calendar years of non-residence you enter (the most recent ones before {Y}, by convention). It subtracts your contributions and adds back your withdrawals from earlier years, as set out in the <Fragment set:html={s('rc4466', 'Canada Revenue Agency TFSA pages')} />. Withdrawals made in {Y} only come back on January 1, {Y + 1}. A negative balance is an excess, taxed at 1% a month.</p>

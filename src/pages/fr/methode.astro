@@ -16,8 +16,8 @@ const ex = K.tfsaRoom({ birthYear: 1998, arrival: 2019, contribBefore: 20000, wi
 const t = (hd: string[], r: Array<Array<string | number>>, c: string, a: Array<'l' | 'r'>) => table(hd, r, c, a, lang);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'Méthode de calcul', description, path, lang }), breadcrumbSchema([{ name: 'Accueil', path: route('home', lang) }, { name: 'Méthode de calcul', path }])]} breadcrumbs={[{ label: 'Méthode de calcul' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Méthode de calcul</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>Méthode de calcul</h1>
     <p>Tous les simulateurs du site tournent dans votre navigateur sur un même moteur et un seul fichier de paramètres. Chaque règle et chaque montant y figure avec le lien vers le texte officiel dont il vient et la date de lecture ({F.day(P.retrieved_at)} pour cette édition). Rien de ce que vous tapez ne quitte votre navigateur. Cette page décrit les données, les formules, les contrôles et ce qui est volontairement laissé de côté.</p>
     <h2>Droits CELI</h2>
     <p>La première année de droits est la plus tardive de trois : 2009, l'année de vos 18 ans, l'année où vous êtes devenu résident du Canada. Pour chaque année de cette première année à {Y}, le simulateur ajoute le plafond publié dans le <Fragment set:html={s('cra_limits', 'tableau des plafonds de canada.ca')} />, sans prorata, puis retire les plafonds des années civiles entières de non-résidence que vous indiquez (les plus récentes avant {Y}, par convention). Il retranche ensuite vos cotisations et ajoute vos retraits des années passées, comme le prévoient les <Fragment set:html={s('rc4466', 'pages CELI de l’Agence du revenu du Canada')} />. Les retraits de {Y} ne reviennent que le 1er janvier {Y + 1}. Un solde négatif est un excédent, imposé à 1 % par mois.</p>

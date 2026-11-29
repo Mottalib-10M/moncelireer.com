@@ -15,8 +15,8 @@ const description = `TFSA or RRSP is published by Radif Partners: ${Y} TFSA room
 const s = (k: string, t: string) => srcLink(k, lang, t);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About TFSA or RRSP</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>About TFSA or RRSP</h1>
     <p>{AUTHOR_DESC.en}</p>
     <h2>Why this site exists</h2>
     <p>Someone who wants to know how much they can put in a TFSA, or whether an RRSP is worth it, mostly finds two kinds of pages. The Canada Revenue Agency's pages state the rules precisely but leave the arithmetic to you: you add up eighteen annual limits yourself and look for your tax brackets in another document. Pages from banks, insurers and comparison sites sometimes do the arithmetic, but some still show a past year's limit, give totals that contradict each other from one paragraph to the next, or lead to a product to buy.</p>
