@@ -43,6 +43,8 @@ export interface LangPage {
 }
 export interface GuideDef {
   id: string; group: Group; order: number;
+  /** Date de mise en ligne si la page a été ajoutée après le site (datePublished). */
+  published?: string;
   /** Calculateur en tête : une clé de tool-specs.ts. */
   tool: string;
   toolArg?: Record<string, number | string>;

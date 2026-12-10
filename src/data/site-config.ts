@@ -8,7 +8,10 @@ export const CURRENCY = 'CAD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-19';
+/** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
+/** Mise en ligne du site : datePublished par défaut des pages (une page ajoutée plus tard porte sa propre date). */
+export const SITE_LAUNCHED = '2026-10-19';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"fr": "Éditeur indépendant de simulateurs CELI, REER et CELIAPP construits sur les plafonds publiés sur canada.ca et les barèmes d'impôt fédéral, du Québec et des provinces", "en": "Independent publisher of TFSA, RRSP and FHSA calculators built on the limits published on canada.ca and the federal, Quebec and provincial tax tables"};
 export const AUTHOR_DESC: Record<string, string> = {"fr": "Radif Partners recalcule les droits CELI année par année depuis 2009, l'âge de 18 ans et la date d'arrivée au Canada, et chiffre le remboursement d'un REER avec les tranches 2026 du fédéral et des treize provinces et territoires, l'abattement du Québec et la surtaxe de l'Ontario compris. Les plafonds viennent du tableau des limites de l'Agence du revenu du Canada, les barèmes du guide T4127 et de la page des taux 2026. Aucun produit financier n'est vendu ni recommandé, aucun courriel n'est demandé.", "en": "Radif Partners rebuilds TFSA room year by year from 2009, age 18 and the date you arrived in Canada, and prices an RRSP refund with the 2026 federal brackets and those of all thirteen provinces and territories, including the Quebec abatement and the Ontario surtax. Limits come from the Canada Revenue Agency limits table, brackets from the T4127 guide and the 2026 rates page. No financial product is sold or recommended, and no e-mail is asked for."};

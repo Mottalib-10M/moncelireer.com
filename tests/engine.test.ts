@@ -10,7 +10,7 @@ const near = (a: number, b: number, d = 0.0005) => expect(Math.abs(a - b), `${a}
 
 describe('CELI', () => {
   it('plafonds de 2009 à 2026 : 109 000 $', () => { expect(tfsaCumulative(2026)).toBe(109000); expect(P.tfsa.limits['2026']).toBe(7000); expect(P.tfsa.limits['2015']).toBe(10000); });
-  it('2027 non publié', () => { expect(P.tfsa.limit2027).toBeNull(); expect((P.tfsa.limits as Record<string, number>)['2027']).toBeUndefined(); });
+  it('2027 publié : 7 500 $, 116 500 $ cumulés, 2026 inchangé', () => { expect(P.tfsa.limit2027).toBe(7500); expect((P.tfsa.limits as Record<string, number>)['2027']).toBe(7500); expect(tfsaCumulative(2027)).toBe(116500); expect(tfsaCumulative()).toBe(109000); });
   it('début des droits : 2009, 18 ans ou arrivée', () => {
     expect(tfsaStartYear(1980, 0)).toBe(2009);
     expect(tfsaStartYear(2000, 0)).toBe(2018);

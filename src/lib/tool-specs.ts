@@ -101,7 +101,7 @@ export const SPECS: Record<string, (l: Lang, arg?: Args) => ToolSpec> = {
         value: money(t.excess > 0 ? t.excess : t.available, l),
         sub: t.excess > 0 ? T(l, `Impôt de 1 % par mois tant que l’excédent reste : ${money(t.monthlyTax, l)} par mois. Un retrait l’efface.`, `1% tax a month while the excess stays: ${money(t.monthlyTax, l)} a month. A withdrawal clears it.`)
           : t.startYear === null ? T(l, 'Les droits s’ouvrent l’année de vos 18 ans, si vous résidez au Canada.', 'Room opens the year you turn 18, if you live in Canada.')
-            : T(l, `En ${YEAR + 1}, s’ajoutent vos retraits de ${YEAR} et le plafond ${YEAR + 1}, pas encore publié.`, `In ${YEAR + 1}, your ${YEAR} withdrawals come back, plus the ${YEAR + 1} limit, not yet published.`),
+            : T(l, `En ${YEAR + 1}, s’ajoutent vos retraits de ${YEAR} et le plafond ${YEAR + 1} de ${money(tfsaLimit(YEAR + 1), l)}.`, `In ${YEAR + 1}, your ${YEAR} withdrawals come back, plus the ${YEAR + 1} limit of ${money(tfsaLimit(YEAR + 1), l)}.`),
         rows,
         table: t.perYear.length ? { caption: T(l, 'Plafond de chaque année où vous aviez 18 ans et résidiez au Canada', 'Limit for each year you were 18 and lived in Canada'), headers: [T(l, 'Année', 'Year'), T(l, 'Plafond', 'Limit'), T(l, 'Cumul', 'Running total')], rows: t.perYear.map((r) => [String(r.year), money(r.limit, l), money(r.cumulative, l)]), align: ['l', 'r', 'r'] } : undefined,
         note: T(l, 'Le chiffre de l’Agence dans Mon dossier ne compte pas les opérations de l’année en cours : vos relevés bancaires font foi.', 'The CRA figure in My Account leaves out this year’s transactions: your own statements are the reference.'),

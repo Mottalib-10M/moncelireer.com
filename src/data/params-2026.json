@@ -24,17 +24,18 @@
       "2023": 6500,
       "2024": 7000,
       "2025": 7000,
-      "2026": 7000
+      "2026": 7000,
+      "2027": 7500
     },
     "firstYear": 2009,
     "ageMin": 18,
     "excessTaxMonthly": 0.01,
     "nonResidentTaxMonthly": 0.01,
     "indexedRoundTo": 500,
-    "limit2027": null,
+    "limit2027": 7500,
     "limit2027Note": {
-      "fr": "Le plafond 2027 n'est pas encore publié : l'Agence du revenu du Canada l'annonce d'habitude à la fin de novembre. Le simulateur l'ajoutera le jour de l'annonce.",
-      "en": "The 2027 limit is not published yet: the Canada Revenue Agency usually announces it in late November. The calculator will add it the day it is announced."
+      "fr": "Le plafond CELI 2027 est de 7 500 $, publié par l'Agence du revenu du Canada le 1er décembre 2026 : 500 $ de plus qu'en 2026, première hausse depuis 2024. Le total des plafonds de 2009 à 2027 atteint 116 500 $.",
+      "en": "The 2027 TFSA limit is $7,500, published by the Canada Revenue Agency on December 1, 2026: $500 more than in 2026, the first increase since 2024. The limits from 2009 to 2027 add up to $116,500."
     },
     "rules_src": "rc4466"
   },
@@ -531,28 +532,44 @@
   },
   "federal2027": {
     "src": "t4127_jan27",
-    "_note": "Guide T4127, 124e édition, en vigueur le 1er janvier 2027 (page du 2026-11-19), tableaux 8.1 et 8.2. Lu le 2026-11-22.",
+    "_note": "Guide T4127, 124e édition, en vigueur le 1er janvier 2027 (page du 2026-11-30), tableaux 8.1 et 8.2. Relu le 2026-12-10, valeurs inchangées.",
     "index": 0.026,
     "brackets": [60044, 120088, 186157, 265203],
     "rates": [0.14, 0.205, 0.26, 0.29, 0.33],
     "bpaMax": 16879,
     "bpaMin": 15214
   },
+  "provinces2027": {
+    "src": "t4127_jan27",
+    "_note": "Guide T4127, 124e édition (page du 2026-11-30), tableau 8.1 (seuils ; taux identiques à 2026) et tableau 8.2 (montant de base). Relu le 2026-12-10. Québec absent : Revenu Québec publie ses paramètres 2027 à part. C.-B. : indexation suspendue de 2027 à 2030 ; Manitoba et Île-du-Prince-Édouard : seuils 2026 reconduits. Manitoba et Yukon : montant de base par formule (BPAMB 15 780 $ ; BPAYT = montant fédéral). Pas encore branché sur les simulateurs.",
+    "AB": { "brackets": [62424, 157344, 188813, 251750, 377625], "bpa": 23225 },
+    "BC": { "brackets": [50363, 100728, 115648, 140430, 190405, 265545], "bpa": 13216 },
+    "MB": { "brackets": [47000, 100000], "bpa": 15780 },
+    "NB": { "brackets": [53693, 107388, 198902], "bpa": 14019 },
+    "NL": { "brackets": [46152, 92303, 164792, 230710, 294734, 589469, 1178938], "bpa": 15495 },
+    "NS": { "brackets": [32080, 64160, 100827, 162624], "bpa": 12350 },
+    "NT": { "brackets": [54381, 108765, 176827], "bpa": 18672 },
+    "NU": { "brackets": [57252, 114503, 186156], "bpa": 20170 },
+    "ON": { "brackets": [55023, 110049, 150000, 220000], "bpa": 13261, "surtax": [[5940, 0.2], [7603, 0.36]] },
+    "PE": { "brackets": [33928, 65820, 106890, 142520, 200000], "bpa": 15000 },
+    "SK": { "brackets": [55950, 159856], "bpa": 21411 },
+    "YT": { "brackets": [60044, 120088, 186157, 500000] }
+  },
   "sources": {
     "t4127_jan27": {
       "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/retenues-paie/t4127-formules-calcul-retenues-paie/t4127-jan/t4127-jan-formules-calcul-informatise-retenues-paie.html",
       "url_en": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
       "label": {
-        "fr": "Guide T4127, Formules pour le calcul des retenues sur la paie, 124e édition, 1er janvier 2027 (page du 2026-11-19)",
-        "en": "Guide T4127, Payroll Deductions Formulas, 124th edition, January 1, 2027 (page of 2026-11-19)"
+        "fr": "Guide T4127, Formules pour le calcul des retenues sur la paie, 124e édition, 1er janvier 2027 (page du 2026-11-30)",
+        "en": "Guide T4127, Payroll Deductions Formulas, 124th edition, January 1, 2027 (page of 2026-11-30)"
       }
     },
     "cra_limits": {
       "url": "https://www.canada.ca/fr/agence-revenu/services/impot/administrateurs-regimes-enregistres/fesp/plafonds-cd-reer-rpdb-celi-mgap.html",
       "url_en": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
       "label": {
-        "fr": "Agence du revenu du Canada : plafonds CD, PD, REER, RPDB, CELI, MGAP (page du 2026-10-28)",
-        "en": "Canada Revenue Agency: MP, DB, RRSP, DPSP, ALDA, TFSA limits and YMPE (page of 2026-10-28)"
+        "fr": "Agence du revenu du Canada : plafonds CD, PD, REER, RPDB, CELI, MGAP (page du 2026-12-01)",
+        "en": "Canada Revenue Agency: MP, DB, RRSP, DPSP, ALDA, TFSA limits and YMPE (page of 2026-12-01)"
       }
     },
     "rc4466": {
@@ -583,8 +600,8 @@
       "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/retenues-paie/t4127-formules-calcul-retenues-paie/t4127-jan/t4127-jan-formules-calcul-informatise-retenues-paie.html",
       "url_en": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
       "label": {
-        "fr": "Guide T4127, 122e édition, 1er janvier 2026 (Manitoba, Île-du-Prince-Édouard, Saskatchewan), lue le 2026-10-19 ; la même adresse présente depuis le 2026-11-19 la 124e édition, pour 2027",
-        "en": "Guide T4127, 122nd edition, January 1, 2026 (Manitoba, Prince Edward Island, Saskatchewan), read 2026-10-19; since 2026-11-19 the same address shows the 124th edition, for 2027"
+        "fr": "Guide T4127, 122e édition, 1er janvier 2026 (Manitoba, Île-du-Prince-Édouard, Saskatchewan), lue le 2026-10-19 ; la même adresse présente aujourd'hui la 124e édition, pour 2027 (page du 2026-11-30)",
+        "en": "Guide T4127, 122nd edition, January 1, 2026 (Manitoba, Prince Edward Island, Saskatchewan), read 2026-10-19; the same address now shows the 124th edition, for 2027 (page of 2026-11-30)"
       }
     },
     "cra_indexation": {
